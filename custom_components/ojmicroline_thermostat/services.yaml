@@ -1,0 +1,53 @@
+get_schedule:
+  name: Get Schedule
+  description: Retrieve the current schedule for a thermostat.
+  target:
+    entity:
+      domain: climate
+      integration: ojmicroline_thermostat
+  fields: {}
+
+update_schedule:
+  name: Update Schedule
+  description: Update the schedule for a thermostat.
+  target:
+    entity:
+      domain: climate
+      integration: ojmicroline_thermostat
+  fields:
+    schedule_data:
+      name: Schedule Data
+      description: The schedule data in the OJ Microline API format. Must include a 'Days' array with events for each day.
+      required: true
+      example: |
+        {
+          "Days": [
+            {
+              "WeekDayGrpNo": 1,
+              "Events": [
+                {
+                  "Clock": "06:00:00",
+                  "Temperature": 2100,
+                  "Active": true
+                },
+                {
+                  "Clock": "08:00:00",
+                  "Temperature": 1800,
+                  "Active": true
+                },
+                {
+                  "Clock": "17:00:00",
+                  "Temperature": 2100,
+                  "Active": true
+                },
+                {
+                  "Clock": "23:00:00",
+                  "Temperature": 1800,
+                  "Active": true
+                }
+              ]
+            }
+          ]
+        }
+      selector:
+        object:

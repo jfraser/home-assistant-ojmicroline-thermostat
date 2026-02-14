@@ -141,13 +141,43 @@ SENSOR_TYPES: list[OJMicrolineSensorInfo] = [
     ),
     OJMicrolineSensorInfo(
         SensorEntityDescription(
-            name="Energy Usage",
+            name="Energy Usage Total",
             native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
             device_class=SensorDeviceClass.ENERGY,
             state_class=SensorStateClass.TOTAL_INCREASING,
             key="energy_usage",
         ),
         value_getter=lambda thermostat: thermostat.get_current_energy(),
+    ),
+    OJMicrolineSensorInfo(
+        SensorEntityDescription(
+            name="Energy Today",
+            native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+            device_class=SensorDeviceClass.ENERGY,
+            state_class=SensorStateClass.TOTAL,
+            key="energy_today",
+        ),
+        value_getter=lambda thermostat: thermostat.energy[0] if thermostat.energy and len(thermostat.energy) > 0 else 0.0,
+    ),
+    OJMicrolineSensorInfo(
+        SensorEntityDescription(
+            name="Energy Yesterday",
+            native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+            device_class=SensorDeviceClass.ENERGY,
+            state_class=SensorStateClass.TOTAL,
+            key="energy_yesterday",
+        ),
+        value_getter=lambda thermostat: thermostat.energy[1] if thermostat.energy and len(thermostat.energy) > 1 else 0.0,
+    ),
+    OJMicrolineSensorInfo(
+        SensorEntityDescription(
+            name="Energy Last 7 Days",
+            native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+            device_class=SensorDeviceClass.ENERGY,
+            state_class=SensorStateClass.TOTAL,
+            key="energy_last_7_days",
+        ),
+        value_getter=lambda thermostat: sum(thermostat.energy) if thermostat.energy else 0.0,
     ),
     OJMicrolineSensorInfo(
         SensorEntityDescription(
