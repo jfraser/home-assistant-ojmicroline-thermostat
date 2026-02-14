@@ -24,3 +24,10 @@ PRESET_FROST_PROTECTION = "frost_protection"
 MODE_FLOOR = "Floor"
 MODE_ROOM = "Room"
 MODE_ROOM_FLOOR = "Room/Floor"
+
+# Service names
+SERVICE_GET_SCHEDULE = "get_schedule"
+SERVICE_UPDATE_SCHEDULE = "update_schedule"
+
+# Service schema attributes
+ATTR_SCHEDULE_DATA = "schedule_data"
